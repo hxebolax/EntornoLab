@@ -5,10 +5,10 @@ Se ejecuta UNA sola vez en la vida del proyecto (o al rotar la clave)::
 	python tools/generar_claves.py
 	python tools/generar_claves.py --carpeta D:\\ClavesSeguras\\EntornoLab
 
-- La clave PRIVADA se guarda FUERA del proyecto: en la carpeta que diga la
+- La clave PRIVADA se guarda en la carpeta que diga la
   variable de entorno ``ENTORNOLAB_CLAVES`` y, si no está definida, en
-  ``.entornolab/claves`` dentro de la carpeta personal del usuario. La
-  herramienta se niega a escribirla dentro del proyecto. Con
+  ``firma``, en la raíz del proyecto, que Git ignora. La herramienta se
+  niega a escribirla en cualquier otra carpeta del proyecto. Con
   ``ENTORNOLAB_FIRMA_CONTRASENA`` definida, se guarda cifrada.
 - La clave PÚBLICA se imprime para pegarla en ``CLAVES_PUBLICAS_ED25519`` de
   ``app/services/actualizador.py``. Es pública: va en el código.
@@ -42,7 +42,7 @@ def generar(carpeta: Path | str | None = None, forzar: bool = False) -> tuple[Pa
 	destino = Path(carpeta).expanduser() if carpeta else firmar_version.carpeta_claves()
 	ruta = destino / firmar_version.NOMBRE_CLAVE
 	if firmar_version.esta_dentro_del_proyecto(ruta):
-		raise ValueError(f"{ruta} está dentro del proyecto: la clave privada debe guardarse fuera.")
+		raise ValueError(f"{ruta} está dentro del proyecto: la clave privada solo puede ir en «firma» o fuera.")
 	if ruta.exists() and not forzar:
 		raise FileExistsError(f"Ya existe la clave {ruta}. No se sobrescribe (use --forzar solo si sabe lo que hace).")
 	destino.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,7 @@ def generar(carpeta: Path | str | None = None, forzar: bool = False) -> tuple[Pa
 def main(argumentos: list[str] | None = None) -> int:
 	"""Interfaz de línea de órdenes."""
 	analizador = argparse.ArgumentParser(description="Genera el par de claves de firma de EntornoLab.")
-	analizador.add_argument("--carpeta", help="Carpeta donde guardar la clave privada (fuera del proyecto).")
+	analizador.add_argument("--carpeta", help="Carpeta donde guardar la clave privada («firma» o fuera del proyecto).")
 	analizador.add_argument("--forzar", action="store_true", help="Sobrescribe una clave existente (¡peligroso!).")
 	analizador.add_argument("--publica", action="store_true", help="Solo muestra la clave pública de la clave ya existente.")
 	opciones = analizador.parse_args(argumentos)

@@ -1,5 +1,20 @@
 # Novedades de EntornoLab
 
+## Versión 0.1.2 - 2027-01-01
+
+Esta versión se instala a mano, una sola vez. Las versiones 0.1.1 y 0.1.0 no pueden actualizarse a ella desde el programa.
+
+### Cambios
+
+- Cambia la clave que firma las actualizaciones, porque la anterior se perdió al formatear el equipo del autor. Las versiones anteriores no reconocen la nueva. A partir de esta, las siguientes volverán a llegar desde «Buscar actualizaciones». Sentimos las molestias.
+
+### Cómo instalarla sin perder nada
+
+- Cierre EntornoLab, descargue el ZIP y descomprímalo en una carpeta nueva.
+- Para conservar sus entornos, alumnos, sesiones y opciones, copie de la carpeta `data` anterior a la nueva estas carpetas, si existen: `backups`, `config`, `db`, `entornos` y `sessions`.
+- Si añadió complementos, copie también sus carpetas de `data\plugins`. No hace falta copiar los de serie.
+- No borre la carpeta anterior hasta comprobar que todo está en la nueva.
+
 ## Versión 0.1.1 - 2026-11-27
 
 Versión de mejoras de rapidez y de una corrección al cerrar el Estudio.

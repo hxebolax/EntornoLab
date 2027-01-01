@@ -5,7 +5,7 @@ Cómo se actualiza la aplicación desde GitHub, cómo se publica una versión y 
 ## Resumen
 
 - La aplicación lee de GitHub un fichero pequeño y firmado, `version.json`. Si la versión es más nueva que la instalada, descarga el ZIP, lo verifica y sustituye la carpeta del programa sin tocar los datos del usuario.
-- La firma es Ed25519. La clave pública va en el código; la privada está fuera del proyecto y de GitHub.
+- La firma es Ed25519. La clave pública va en el código; la privada está en `firma`, que Git ignora, y nunca en GitHub.
 - Si la versión nueva no arranca, se restaura sola la anterior.
 - Nada se comprueba sin permiso: la comprobación al arrancar está apagada de fábrica y se pregunta una sola vez.
 
@@ -160,7 +160,7 @@ Al compilar con cx_Freeze deben viajar los paquetes `cryptography` (ya incluido)
 ## Claves de firma
 
 - Generar el par, una sola vez: `.venv\Scripts\python.exe tools\generar_claves.py`.
-- La clave privada se guarda fuera del proyecto: en la carpeta de la variable de entorno `ENTORNOLAB_CLAVES` o, si no está definida, en `%USERPROFILE%\.entornolab\claves\firma_ed25519.key`. La herramienta se niega a escribirla dentro del proyecto, y `.gitignore` excluye además `tools/claves/`.
+- La clave privada se guarda en la carpeta de la variable de entorno `ENTORNOLAB_CLAVES` o, si no está definida, en `firma\firma_ed25519.key` del proyecto, que Git ignora. La herramienta se niega a escribirla en cualquier otra carpeta del proyecto, y `.gitignore` excluye además `tools/claves/`.
 - Con la variable `ENTORNOLAB_FIRMA_CONTRASENA` definida, la clave se guarda cifrada y hay que definirla también al firmar.
 - La clave pública se pega en `CLAVES_PUBLICAS_ED25519` de `app/services/actualizador.py`. Verla otra vez: `tools\generar_claves.py --publica`.
 - Guarde una copia de la privada fuera del equipo. Sin ella no se pueden publicar versiones ni catálogos que acepten las instalaciones ya repartidas.

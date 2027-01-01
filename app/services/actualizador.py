@@ -101,7 +101,7 @@ CANALES = ("estable", "pruebas")
 # CUALQUIERA de ellas: así se puede rotar la clave publicando una versión que ya
 # conozca la nueva antes de retirar la antigua. Vacía = se rechaza todo.
 # La privada no está en el código ni en GitHub (ver tools/generar_claves.py).
-CLAVES_PUBLICAS_ED25519: tuple[str, ...] = ("2fca72d3d36f25e7d2ddce22bcef39e68d7eca606736fa730550963a62e76cec",)
+CLAVES_PUBLICAS_ED25519: tuple[str, ...] = ("ea3fd177e2033f27a7e14c0923d33b3ee5838f9f4d44fed9d6bb00ae15fefa43",)
 # Subcarpetas de data que son RECURSOS del programa y que una versión nueva
 # refresca (añade o reemplaza ficheros, nunca borra). Todo lo demás de data
 # (config, db, sessions, entornos, logs, cache, backups...) es del usuario y no

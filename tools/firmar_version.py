@@ -22,8 +22,8 @@ Uso (desde la raíz del proyecto)::
 		privada) y, si el ZIP está junto al manifiesto, su tamaño y su SHA-256.
 
 Dónde está la clave privada: en la carpeta que diga la variable de entorno
-``ENTORNOLAB_CLAVES`` y, si no está definida, en ``.entornolab/claves`` dentro
-de la carpeta personal del usuario. Nunca dentro del proyecto. Si la variable
+``ENTORNOLAB_CLAVES`` y, si no está definida, en ``firma``, en la
+raíz del proyecto, que Git ignora. Nunca en otra carpeta del proyecto. Si la variable
 ``ENTORNOLAB_FIRMA_CONTRASENA`` está definida, la clave se guarda cifrada con
 ella y se descifra al usarla.
 
@@ -47,6 +47,7 @@ from typing import Any
 
 RAIZ = Path(__file__).resolve().parent.parent
 VARIABLE_CLAVES = "ENTORNOLAB_CLAVES"
+CARPETA_FIRMA = RAIZ / "firma"
 VARIABLE_CONTRASENA = "ENTORNOLAB_FIRMA_CONTRASENA"
 NOMBRE_CLAVE = "firma_ed25519.key"
 CAMPO_FIRMA = "firma_ed25519"
@@ -54,13 +55,13 @@ CAMPOS_VERSION = ("version", "file", "sha256", "size")
 
 
 def carpeta_claves() -> Path:
-	"""Carpeta de la clave privada: la de ``ENTORNOLAB_CLAVES`` o ``~/.entornolab/claves``.
+	"""Carpeta de la clave privada: la de ``ENTORNOLAB_CLAVES`` o ``firma`` del proyecto.
 
-	Siempre FUERA del proyecto: así no puede acabar en el repositorio por un
-	``git add`` descuidado ni en el ZIP de una versión.
+	``firma`` está en ``.gitignore`` y no entra en el ZIP de una versión. Fuera
+	de ella, una clave no puede estar dentro del proyecto.
 	"""
 	indicada = os.environ.get(VARIABLE_CLAVES, "").strip()
-	return Path(indicada).expanduser() if indicada else Path.home() / ".entornolab" / "claves"
+	return Path(indicada).expanduser() if indicada else CARPETA_FIRMA
 
 
 def ruta_clave_privada() -> Path:
@@ -69,9 +70,10 @@ def ruta_clave_privada() -> Path:
 
 
 def esta_dentro_del_proyecto(ruta: Path) -> bool:
-	"""True si ``ruta`` cae dentro de la carpeta del proyecto (donde una clave no debe estar)."""
+	"""True si ``ruta`` cae en el proyecto, fuera de ``firma`` (donde una clave no debe estar)."""
 	try:
-		return Path(ruta).resolve().is_relative_to(RAIZ)
+		real = Path(ruta).resolve()
+		return real.is_relative_to(RAIZ) and not real.is_relative_to(CARPETA_FIRMA)
 	except OSError:
 		return False
 

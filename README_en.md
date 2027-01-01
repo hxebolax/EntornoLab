@@ -359,7 +359,7 @@ Summary; the details are in [docs/actualizaciones.md](docs/actualizaciones.md) a
 4. Rehearse with `tools/publicar_version.py --simular` and prepare with `tools/publicar_version.py`: it leaves in `build/publicar` the ZIP, the `version.json` signed with Ed25519 and the release notes. With `--subir` and GitHub CLI, it publishes them.
 5. Add-ons for the online catalog are published with `tools/publicar_complemento.py` in the catalog repository, also signed.
 
-**The private signing key never goes into the repository.** It is generated only once with `tools/generar_claves.py`, it is stored outside the project (in the folder set by the `ENTORNOLAB_CLAVES` variable or in the user profile), and the tool refuses to write it inside the project. The public key goes in `app/services/actualizador.py`.
+**The private signing key never goes into the repository.** It is generated only once with `tools/generar_claves.py`, it is stored in the folder set by the `ENTORNOLAB_CLAVES` variable or in `firma`, which Git ignores, and the tool refuses to write it in any other folder of the project. The public key goes in `app/services/actualizador.py`.
 
 ### Creating add-ons and sound packs
 

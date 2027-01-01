@@ -41,3 +41,6 @@ data/locales/**/*.mo
 
 # Claves de firma de las versiones: nunca se versionan.
 tools/claves/
+
+# Claves privadas de firma: nunca al repositorio.
+/firma/

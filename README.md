@@ -359,7 +359,7 @@ Resumen; el detalle está en [docs/actualizaciones.md](docs/actualizaciones.md) 
 4. Ensaye con `tools/publicar_version.py --simular` y prepare con `tools/publicar_version.py`: deja en `build/publicar` el ZIP, el `version.json` firmado con Ed25519 y las notas de la versión. Con `--subir` y GitHub CLI, los publica.
 5. Los complementos del catálogo en línea se publican con `tools/publicar_complemento.py` en el repositorio del catálogo, también firmados.
 
-**La clave privada de firma nunca va al repositorio.** Se genera una sola vez con `tools/generar_claves.py`, se guarda fuera del proyecto (en la carpeta de la variable `ENTORNOLAB_CLAVES` o en el perfil del usuario) y la herramienta se niega a escribirla dentro del proyecto. La clave pública va en `app/services/actualizador.py`.
+**La clave privada de firma nunca va al repositorio.** Se genera una sola vez con `tools/generar_claves.py`, se guarda en la carpeta de la variable `ENTORNOLAB_CLAVES` o en `firma`, que Git ignora, y la herramienta se niega a escribirla en otra carpeta del proyecto. La clave pública va en `app/services/actualizador.py`.
 
 ### Crear complementos y paquetes de sonidos
 

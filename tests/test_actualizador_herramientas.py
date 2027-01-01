@@ -176,10 +176,12 @@ def test_firmar_y_verificar_por_linea_de_ordenes(claves, tmp_path, capsys):
 	assert firmador.main(["firmar", str(tmp_path / "incompleto.json"), "--clave", str(claves.privada)]) == 1
 
 
-def test_la_clave_privada_se_busca_fuera_del_proyecto(monkeypatch, tmp_path):
+def test_la_clave_privada_se_busca_en_la_carpeta_que_git_ignora(monkeypatch, tmp_path):
 	firmador = cargar_herramienta("firmar_version")
 	monkeypatch.setenv(firmador.VARIABLE_CLAVES, str(tmp_path / "mis claves"))
 	assert firmador.ruta_clave_privada() == tmp_path / "mis claves" / "firma_ed25519.key"
 	monkeypatch.delenv(firmador.VARIABLE_CLAVES)
-	assert ".entornolab" in firmador.ruta_clave_privada().parts
+	assert firmador.ruta_clave_privada() == firmador.RAIZ / "firma" / "firma_ed25519.key"
+	assert "/firma/" in (firmador.RAIZ / ".gitignore").read_text(encoding="utf-8").splitlines()
+	assert firmador.esta_dentro_del_proyecto(firmador.RAIZ / "tools" / "firma_ed25519.key")
 	assert not firmador.esta_dentro_del_proyecto(firmador.ruta_clave_privada())

@@ -1,5 +1,20 @@
 # What's new in EntornoLab
 
+## Version 0.1.2 - 2027-01-01
+
+This version has to be installed by hand, just once. Versions 0.1.1 and 0.1.0 cannot update to it from within the program.
+
+### Changes
+
+- The key that signs the updates changes, because the previous one was lost when the author's computer was formatted. Earlier versions do not recognize the new one. From this version on, later ones will come from "Check for updates" again. We are sorry for the inconvenience.
+
+### How to install it without losing anything
+
+- Close EntornoLab, download the ZIP and extract it to a new folder.
+- To keep your environments, students, sessions and options, copy these folders, if they exist, from the old `data` folder to the new one: `backups`, `config`, `db`, `entornos` and `sessions`.
+- If you added add-ons, copy their folders from `data\plugins` too. There is no need to copy the built-in ones.
+- Do not delete the old folder until you have checked that everything is in the new one.
+
 ## Version 0.1.1 - 2026-11-27
 
 A version with speed improvements and a fix when closing the Studio.
